@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Mini Discord</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='style.css') }}"
+    >
+
+</head>
+
+
+<body>
+
+
+<!-- ==========================================
+     TELA DE LOGIN
+========================================== -->
+
+<div
+    id="authScreen"
+    class="auth-screen"
+>
+
+
+    <div class="auth-box">
+
+
+        <div class="auth-logo">
+            💬
+        </div>
+
+
+        <h1>
+            Mini Discord
+        </h1>
+
+
+        <p id="authTitle">
+            Entre na sua conta
+        </p>
+
+
+
+        <!-- LOGIN -->
+
+        <div id="loginForm">
+
+
+            <input
+                id="loginUsername"
+                type="text"
+                placeholder="Nome de usuário"
+                autocomplete="username"
+            >
+
+
+            <input
+                id="loginPassword"
+                type="password"
+                placeholder="Senha"
+                autocomplete="current-password"
+            >
+
+
+            <button
+                id="loginButton"
+                class="primary-button"
+            >
+                Entrar
+            </button>
+
+
+            <p
+                id="loginError"
+                class="error"
+            ></p>
+
+
+            <button
+                id="showRegister"
+                class="link-button"
+            >
+                Criar uma conta
+            </button>
+
+
+        </div>
+
+
+
+        <!-- CADASTRO -->
+
+        <div
+            id="registerForm"
+            class="hidden"
+        >
+
+
+            <input
+                id="registerUsername"
+                type="text"
+                placeholder="Nome de usuário"
+                autocomplete="username"
+            >
+
+
+            <input
+                id="registerPassword"
+                type="password"
+                placeholder="Senha"
+                autocomplete="new-password"
+            >
+
+
+            <input
+                id="registerPasswordConfirm"
+                type="password"
+                placeholder="Confirmar senha"
+                autocomplete="new-password"
+            >
+
+
+            <button
+                id="registerButton"
+                class="primary-button"
+            >
+                Criar conta
+            </button>
+
+
+            <p
+                id="registerError"
+                class="error"
+            ></p>
+
+
+            <button
+                id="showLogin"
+                class="link-button"
+            >
+                Já tenho uma conta
+            </button>
+
+
+        </div>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- ==========================================
+     APLICAÇÃO
+========================================== -->
+
+<div
+    id="appScreen"
+    class="app hidden"
+>
+
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+
+        <h1>
+            Mini Discord
+        </h1>
+
+
+        <!-- USUÁRIO -->
+
+        <div class="user">
+
+
+            <div
+                class="avatar"
+                id="myAvatar"
+            >
+                U
+            </div>
+
+
+            <div>
+
+                <strong id="myUsername">
+                    Usuário
+                </strong>
+
+
+                <span>
+                    ● online
+                </span>
+
+
+                <small id="myId">
+                    ID: -
+                </small>
+
+            </div>
+
+
+        </div>
+
+
+
+        <!-- AMIGOS -->
+
+        <div class="friends-title">
+
+
+            <h3>
+                AMIGOS
+            </h3>
+
+
+            <button
+                id="addFriendButton"
+                title="Adicionar amigo"
+            >
+                +
+            </button>
+
+
+        </div>
+
+
+        <div id="friendsList">
+
+            <p class="no-friends">
+                Nenhum amigo ainda.
+            </p>
+
+        </div>
+
+
+
+        <!-- SAIR -->
+
+        <button
+            id="logoutButton"
+            class="logout-button"
+        >
+            Sair
+        </button>
+
+
+    </aside>
+
+
+
+    <!-- CHAT -->
+
+    <main class="chat">
+
+
+        <!-- CABEÇALHO -->
+
+        <header class="chat-header">
+
+
+            <div>
+
+                <strong>
+                    # geral
+                </strong>
+
+
+                <span>
+                    Conversa geral
+                </span>
+
+            </div>
+
+
+        </header>
+
+
+
+        <!-- MENSAGENS -->
+
+        <section
+            id="messages"
+            class="messages"
+        >
+
+
+            <div class="welcome">
+
+                <h2>
+                    Bem-vindo ao Mini Discord!
+                </h2>
+
+
+                <p>
+                    Adicione amigos e comece a conversar.
+                </p>
+
+            </div>
+
+
+        </section>
+
+
+
+        <!-- MENSAGEM -->
+
+        <form
+            id="messageForm"
+            class="message-form"
+        >
+
+
+            <input
+                id="messageInput"
+                type="text"
+                placeholder="Digite uma mensagem..."
+                autocomplete="off"
+            >
+
+
+            <button type="submit">
+                ➤
+            </button>
+
+
+        </form>
+
+
+    </main>
+
+
+</div>
+
+
+
+<!-- ==========================================
+     MODAL DE AMIGO
+========================================== -->
+
+<div
+    id="friendModal"
+    class="modal hidden"
+>
+
+
+    <div class="modal-content">
+
+
+        <button
+            id="closeFriendModal"
+            class="close-button"
+        >
+            ×
+        </button>
+
+
+        <h2>
+            Adicionar amigo
+        </h2>
+
+
+        <p>
+            Digite o ID do usuário.
+        </p>
+
+
+        <input
+            id="friendIdInput"
+            type="number"
+            placeholder="Ex: 2"
+        >
+
+
+        <button
+            id="confirmAddFriend"
+            class="primary-button"
+        >
+            Adicionar amigo
+        </button>
+
+
+        <p
+            id="friendError"
+            class="error"
+        ></p>
+
+
+    </div>
+
+
+</div>
+
+
+
+<!-- SOCKET.IO -->
+
+<script src="https://cdn.socket.io/4.8.1/socket.io.min.js"></script>
+
+
+<!-- JAVASCRIPT -->
+
+<script
+    src="{{ url_for('static', filename='app.js') }}"
+></script>
+
+
+</body>
+
+</html>
